@@ -1,316 +1,148 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>铃兰图屋</title>
-  <style>
-    /* 样式保持之前的极简黑白，无改动 */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      background: #111;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 2rem 1.5rem;
-      font-family: 'Inter', system-ui, sans-serif;
-    }
-    .gallery-minimal {
-      max-width: 1280px;
-      width: 100%;
-      background: #222;
-      border-radius: 24px;
-      padding: 2rem 2rem 2.5rem 2rem;
-      border: 1px solid #444;
-    }
-    .title-box {
-      background: #000;
-      border-radius: 20px;
-      padding: 1.2rem 2rem;
-      margin-bottom: 2.2rem;
-      border: 1px solid #666;
-      height: 70px;
-    }
-    .film-box {
-      background: #1a1a1a;
-      border-radius: 20px;
-      padding: 1.5rem 1rem;
-      border: 1px solid #555;
-      margin-bottom: 2rem;
-    }
-    .film-scroll-container {
-      width: 100%;
-      overflow-x: auto;
-      overflow-y: hidden;
-      border-radius: 12px;
-      background: #0f0f0f;
-      padding: 12px 4px;
-      scrollbar-width: thin;
-      scrollbar-color: #5a5a5a #222;
-      cursor: grab;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-    }
-    .film-scroll-container::-webkit-scrollbar {
-      height: 6px;
-      background: #222;
-      border-radius: 0;
-    }
-    .film-scroll-container::-webkit-scrollbar-thumb {
-      background: #555;
-      border-radius: 0;
-      border: 1px solid #111;
-    }
-    .film-track {
-      display: flex;
-      gap: 14px;
-      width: max-content;
-      padding: 6px 12px;
-    }
-    .film-frame {
-      flex: 0 0 280px;
-      scroll-snap-align: center;
-      background: #111;
-      border-radius: 8px;
-      padding: 4px;
-      border: 1px solid #777;
-      transition: transform 0.2s ease;
-    }
-    .film-frame a {
-      display: block;
-      width: 100%;
-      height: 200px;
-      overflow: hidden;
-      border: 1px solid #3a3a3a;
-      background: #1e1e1e;
-    }
-    .film-frame a img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: grayscale(0%);
-      transition: transform 0.3s ease;
-      pointer-events: none;
-    }
-    .film-frame:hover {
-      transform: scale(1.08);
-      z-index: 10;
-      border-color: #ccc;
-    }
-    .film-frame:hover a img {
-      transform: scale(1.05);
-    }
-    .control-box {
-      background: #1f1f1f;
-      border-radius: 40px;
-      padding: 1rem 2rem;
-      border: 1px solid #5f5f5f;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .dot-fleet {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .dot-fleet .dot {
-      width: 24px;
-      height: 24px;
-      background: transparent;
-      border: 2px solid #777;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .dot-fleet .dot.active {
-      background: #fff;
-      border-color: #fff;
-      transform: scale(1.2);
-    }
-    .dot-fleet .dot:hover {
-      background: #5e5e5e;
-      border-color: #aaa;
-      transform: scale(1.15);
-    }
-    @media (max-width: 600px) {
-      .film-frame {
-        flex: 0 0 220px;
-      }
-      .film-frame a {
-        height: 160px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>铃兰图屋</title>
+<meta name="description" content="铃兰小姐是我们的光——图片收藏">
+<link rel="icon" type="image/avif" href="../../../tupian/xiaot.avif">
+<style>
+  :root{
+    --bg:#0b0b0d; --panel:#151518; --line:#1e1e22;
+    --text:#e8e6e3; --dim:#7a7a82; --accent:#ffcf7d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--bg)}
+  body{
+    background:var(--bg); color:var(--text); min-height:100vh;
+    font-family:'Inter','Noto Sans CJK SC',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    max-width:1400px; margin:0 auto; padding:3.2rem 1.5rem 1.6rem;
+    display:flex; align-items:baseline; gap:.9rem; flex-wrap:wrap;
+  }
+  h1{font-size:1.35rem; font-weight:600; letter-spacing:.06em}
+  h1 em{color:var(--accent); font-style:normal}
+  .meta{color:var(--dim); font-size:.72rem; letter-spacing:.22em; text-transform:uppercase}
+  .grid{
+    display:grid; gap:6px; max-width:1400px; margin:0 auto;
+    padding:0 1.5rem 4rem;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  }
+  figure{
+    position:relative; overflow:hidden; background:var(--panel);
+    aspect-ratio:1; cursor:zoom-in;
+  }
+  figure img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:brightness(.86) saturate(.94);
+    transition:transform .45s cubic-bezier(.2,.8,.2,1), filter .45s;
+  }
+  figure:hover img{transform:scale(1.06); filter:brightness(1.05) saturate(1.06)}
+  figure::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  footer{
+    text-align:center; color:var(--dim); font-size:.72rem;
+    letter-spacing:.12em; padding:0 1.5rem 3rem;
+  }
+  footer a{color:var(--dim); text-decoration:none; border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--accent); border-color:var(--accent)}
+  /* 灯箱 */
+  .lb{
+    position:fixed; inset:0; z-index:50; display:none;
+    align-items:center; justify-content:center; padding:2.2rem;
+    background:rgba(6,6,8,.96); backdrop-filter:blur(6px);
+  }
+  .lb.on{display:flex}
+  .lb img{max-width:100%; max-height:100%; object-fit:contain; border:1px solid var(--line)}
+  .lb button{
+    position:absolute; background:none; border:0; cursor:pointer;
+    color:var(--dim); font-size:2rem; line-height:1; padding:1rem;
+    transition:color .2s;
+  }
+  .lb button:hover{color:var(--text)}
+  .lb .prev{left:.4rem} .lb .next{right:.4rem}
+  .lb .close{top:.4rem; right:.4rem; font-size:1.3rem}
+  .lb .count{
+    position:absolute; bottom:1rem; left:50%; transform:translateX(-50%);
+    color:var(--dim); font-size:.75rem; letter-spacing:.2em;
+  }
+  @media(max-width:600px){
+    header{padding:2rem .75rem 1rem}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:4px; padding:0 .75rem 3rem}
+    .lb{padding:.6rem}
+  }
+</style>
 </head>
 <body>
-  <div class="gallery-minimal">
-    <div class="title-box"></div>
-    <div class="film-box">
-      <div class="film-scroll-container" id="filmScroll">
-       <div class="film-track" id="filmTrack"></div> 
-      </div>
-    </div>
-    <div class="control-box">
-      <div class="dot-fleet" id="dotFleet"></div> 
-    </div>
-  </div>
 
-  <script>
-    (function() {
-      // ===== 请在此处修改为您的本地图片文件 =====
-      // 按顺序列出所有图片的文件名（建议将图片放在与HTML相同的文件夹内）
-      const imageFiles = [
-        '1.jpg',
-        '2.jpg',
-        '3.jpg',
-        '4.jpg',
-        '5.jpg',
-        '6.jpg',
-        '7.jpg',
-        '8.jpg' ,
-        '9.jpg'     // 您可以增加或删减，小方块数量会自动同步
-      ];
+<header>
+  <h1>铃兰<em>图屋</em></h1>
+  <span class="meta">9 photos</span>
+</header>
 
-      // 构建 slides 数据：小图和大图使用同一张（如果您有大图版本，可分别指定）
-      const slides = imageFiles.map(file => ({
-        small: file,        // 显示用的图片（通常也是原图）
-        large: file         // 点击后查看的大图（可改为 'large-' + file 等）
-      }));
+<main class="grid" id="grid">
+  <figure><img src="1.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="2.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="3.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="4.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="5.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="6.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="7.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="8.jpg" alt="" loading="lazy"></figure>
+  <figure><img src="9.jpg" alt="" loading="lazy"></figure>
+</main>
 
-      // 以下代码无需修改，保持功能
-      const filmTrack = document.getElementById('filmTrack');
-      const filmScroll = document.getElementById('filmScroll');
-      const dotFleet = document.getElementById('dotFleet');
+<footer><a href="../../index.html">返回小宇宙</a></footer>
 
-      let isPaused = false;
-      let animationFrame = null;
-      const scrollSpeed = 0.8;
-      let items = [];
-      const originalCount = slides.length;
-      let currentCenterIndex = 0;
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="图片查看">
+  <button class="prev" aria-label="上一张">‹</button>
+  <img id="lbImg" alt="">
+  <button class="next" aria-label="下一张">›</button>
+  <button class="close" aria-label="关闭">✕</button>
+  <div class="count" id="lbCount"></div>
+</div>
 
-      function buildFrames() {
-        let html = '';
-        for (let copy = 0; copy < 3; copy++) {
-          slides.forEach((slide, idx) => {
-            html += `
-              <div class="film-frame" data-original-index="${idx}" data-copy="${copy}">
-                <a href="${slide.large}" target="_blank" rel="noopener">
-                  <img src="${slide.small}" alt="" loading="lazy">
-                </a>
-              </div>
-            `;
-          });
-        }
-        filmTrack.innerHTML = html;
-        items = Array.from(document.querySelectorAll('.film-frame'));
-      }
+<script>
+  const imgs = [...document.querySelectorAll('#grid img')];
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  const lbCount = document.getElementById('lbCount');
+  let cur = 0;
 
-      function renderDots() {
-        let dots = '';
-        for (let i = 0; i < slides.length; i++) {
-          dots += `<div class="dot" data-index="${i}"></div>`;
-        }
-        dotFleet.innerHTML = dots;
-        updateActiveDot(currentCenterIndex);
-      }
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[cur].src;
+    lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+  }
+  function open(i) { show(i); lb.classList.add('on'); }
+  function close() { lb.classList.remove('on'); lbImg.src = ''; }
 
-      function updateActiveDot(index) {
-        document.querySelectorAll('.dot').forEach((dot, i) => {
-          if (i === index) dot.classList.add('active');
-          else dot.classList.remove('active');
-        });
-      }
+  imgs.forEach((img, i) => img.closest('figure').addEventListener('click', () => open(i)));
+  lb.querySelector('.prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+  lb.querySelector('.next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+  lb.querySelector('.close').addEventListener('click', close);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
 
-      function getItemWidth() {
-        if (items.length === 0) return 300;
-        const first = items[0];
-        const gap = 14;
-        return first.offsetWidth + gap;
-      }
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
 
-      function updateCenterFromScroll() {
-        if (!filmScroll || items.length === 0) return;
-        const scrollL = filmScroll.scrollLeft;
-        const w = getItemWidth();
-        if (w <= 0) return;
-        const center = scrollL + filmScroll.clientWidth / 2;
-        const totalIdx = Math.floor(center / w);
-        const rawIdx = totalIdx % originalCount;
-        if (rawIdx !== currentCenterIndex) {
-          currentCenterIndex = rawIdx;
-          updateActiveDot(currentCenterIndex);
-        }
-      }
-
-      function startAutoScroll() {
-        let last = null;
-        function step(now) {
-          if (!last) last = now;
-          const delta = now - last;
-          last = now;
-
-          if (!isPaused && filmScroll) {
-            const stepPx = scrollSpeed * (delta / 16);
-            filmScroll.scrollLeft += stepPx;
-
-            const totalW = getItemWidth() * originalCount;
-            const midStart = totalW;
-            const midEnd = totalW * 2;
-
-            if (filmScroll.scrollLeft >= midEnd - 50) {
-              filmScroll.scrollLeft = midStart + 20;
-            } else if (filmScroll.scrollLeft <= 50) {
-              filmScroll.scrollLeft = midStart - 20;
-            }
-
-            updateCenterFromScroll();
-          }
-          animationFrame = requestAnimationFrame(step);
-        }
-        animationFrame = requestAnimationFrame(step);
-      }
-
-      filmScroll.addEventListener('scroll', updateCenterFromScroll);
-
-      dotFleet.addEventListener('click', (e) => {
-        const dot = e.target.closest('.dot');
-        if (!dot) return;
-        const idx = parseInt(dot.dataset.index, 10);
-        if (isNaN(idx)) return;
-
-        const totalW = getItemWidth() * originalCount;
-        const target = totalW + idx * getItemWidth() - (filmScroll.clientWidth / 2) + (getItemWidth() / 2);
-        filmScroll.scrollTo({ left: target, behavior: 'smooth' });
-        currentCenterIndex = idx;
-        updateActiveDot(currentCenterIndex);
-      });
-
-      filmScroll.addEventListener('mouseenter', () => { isPaused = true; });
-      filmScroll.addEventListener('mouseleave', () => { isPaused = false; });
-
-      function init() {
-        buildFrames();
-        renderDots();
-        setTimeout(() => {
-          const totalW = getItemWidth() * originalCount;
-          filmScroll.scrollLeft = totalW + 20;
-          currentCenterIndex = 0;
-          updateActiveDot(0);
-        }, 50);
-        startAutoScroll();
-      }
-
-      init();
-    })();
-  </script>
+  // 触屏左右滑动切换
+  let sx = null;
+  lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive: true});
+  lb.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) show(dx > 0 ? cur - 1 : cur + 1);
+    sx = null;
+  }, {passive: true});
+</script>
 </body>
 </html>
